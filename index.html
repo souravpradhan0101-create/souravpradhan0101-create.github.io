@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Bubu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: #ffe6f2;
+    overflow: hidden;
+    color: #d10068;
+}
+
+/* Page container */
+.container {
+    display: flex;
+    width: 300%;
+    transition: transform 0.8s ease-in-out;
+}
+
+.page {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    text-align: center;
+    padding-top: 80px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+    background-color: #ff4d94;
+    color: white;
+}
+
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    font-size: 14px;
+    padding: 8px 15px;
+}
+
+img {
+    width: 130px;
+    height: 130px;
+    border-radius: 20px;
+    margin: 10px;
+    border: 3px solid pink;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    font-size: 25px;
+    animation: boom 1s ease-out forwards;
+}
+
+@keyframes boom {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="playMusic()">🎵 Play Music</button>
+
+<div class="container" id="slider">
+
+<!-- PAGE 1 -->
+<div class="page">
+    <h2>Hieee my baby 💕</h2>
+    <p>Did you sleep well, Bubu? 🥺</p>
+    <button onclick="nextPage()">Yes ❤️</button>
+    <button onclick="comfort1()">No 🥺</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+    <h2>Today is Valentine's Day 💖</h2>
+    <p>So I wanna officially ask you out...</p>
+    <button onclick="nextPage()">Yes 💕</button>
+    <button onclick="comfort2()">No 😏</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page">
+    <h1>💖 Nilanjana, My Bubu 💖</h1>
+
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+
+    <p>
+        From today, tomorrow and forever...
+        You are my happiness, my peace, my everything.
+        Will you be my Valentine officially? 💍
+    </p>
+
+    <button onclick="finalYes()">YES 💕</button>
+</div>
+
+</div>
+
+<script>
+let currentPage = 0;
+
+function nextPage() {
+    currentPage++;
+    document.getElementById("slider").style.transform =
+        "translateX(-" + (currentPage * 100) + "vw)";
+}
+
+function comfort1() {
+    alert("Aww my baby 🥺 If you didn't sleep well, I wish I was there to hug you tight and protect you. You're my precious Bubu ❤️ Now come here...");
+    nextPage();
+}
+
+function comfort2() {
+    alert("Hehe 😌 Even if you say no, my heart already chose you. No pressure though — I just want you to feel loved and safe always ❤️");
+    nextPage();
+}
+
+function playMusic() {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.3;  // Soft volume
+    music.play();
+}
+
+function finalYes() {
+    alert("SHE SAID YESSS 😭❤️ I LOVE YOU SO MUCH NILANJANA 💍✨");
+    createFireworks();
+}
+
+/* Floating hearts */
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️🎀";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHearts, 300);
+
+/* Fireworks */
+function createFireworks() {
+    for (let i = 0; i < 15; i++) {
+        const fw = document.createElement("div");
+        fw.classList.add("firework");
+        fw.innerHTML = "✨";
+        fw.style.left = Math.random() * 100 + "vw";
+        fw.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(fw);
+
+        setTimeout(() => {
+            fw.remove();
+        }, 1000);
+    }
+}
+</script>
+
+</body>
+</html>
